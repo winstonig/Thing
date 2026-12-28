@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgefall</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2b2140;color:#f2f7f5;font:16px Fredoka,sans-serif;display:grid;justify-items:center;padding:16px;gap:12px}
+h1{font-size:56px;margin:0;transform:rotate(-3deg)}
+section{display:grid;gap:10px;width:min(800px,100%)}#menu{max-width:560px}#ed{touch-action:none}[hidden]{display:none!important}
+button,input,select{font:inherit;padding:10px;border:0;border-radius:6px}button{background:#ffb000;color:#2b2140;font-weight:600;cursor:pointer}
+canvas{width:100%;background:#1f6f78;border-radius:10px}
+</style>
+<h1>Ledgefall</h1>
+<section id="menu">
+  <input id="name" maxlength="14" placeholder="Your name">
+  <label>Pebble color <input id="color" type="color" value="#ff5d73"></label>
+  <label><input id="open" type="checkbox" checked> List my room publicly</label>
+  <button id="create">Create room</button>
+  <input id="code" maxlength="4" placeholder="Room code"><button id="join">Join room</button>
+  <button id="refresh">Show public rooms</button><div id="rooms"></div><div id="error" role="alert"></div>
+  <details><summary>Map editor</summary>
+    <select id="tool" aria-label="Editor tool"><option value="platform">Add platform</option><option value="hazard">Add hazard</option><option value="move">Move</option><option value="erase">Erase</option></select>
+    <button id="undo">Undo</button> <button id="clear">Clear map</button>
+    <p>Drag to draw. Your map saves in this browser.</p>
+    <canvas id="ed" width="800" height="500"></canvas>
+    <label><input id="usemap" type="checkbox"> Use my map in rooms I create</label>
+  </details>
+</section>
+<section id="game" hidden>
+  <canvas id="c" width="800" height="500"></canvas>
+  <div>Move with arrows or WASD. Hold X or Space to go heavy: harder to shove, but slower. First to 5 wins.</div>
+  <div><button id="start">Start match</button> <button id="mute">Mute sound</button> <button id="leave">Leave room</button></div>
+</section>
+<script type="module" src="/client.js"></script>
